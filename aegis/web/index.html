@@ -3,31 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aegis Local AI — Agentes Offline, RAG &amp; AppSec</title>
+  <meta name="description" content="Aegis Local AI — Plataforma soberana 100% offline com Multi-Agentes, RAG SQLite, Operador PC por Voz/Texto e Auditoria AppSec Defensiva." />
+  <title>Aegis Local AI — Soberania Offline · Mate Masie</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23060709'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d8a84e' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23d8a84e' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f0c975'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
-<body>
+<body class="geo-surface">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+  <!-- Símbolos Adinkra legítimos (Tradição Akan — Gana & Costa do Marfim) em SVG inline 100% offline -->
+  <svg aria-hidden="true" class="sr-svg-defs">
+    <defs>
+      <!-- Adinkrahene: 3 círculos concêntricos — Soberania, liderança e excelência -->
+      <symbol id="adinkra-adinkrahene" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="4" />
+        <circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-width="4" />
+        <circle cx="32" cy="32" r="7.5" fill="none" stroke="currentColor" stroke-width="4" />
+        <circle cx="32" cy="32" r="2" fill="currentColor" />
+      </symbol>
+
+      <!-- Mate Masie (Ntesie): 4 círculos com núcleo em matriz 2x2 — "O que ouço, eu guardo" -->
+      <symbol id="adinkra-matemasie" viewBox="0 0 64 64">
+        <g fill="none" stroke="currentColor" stroke-width="3.6">
+          <circle cx="20" cy="20" r="10.5" />
+          <circle cx="44" cy="20" r="10.5" />
+          <circle cx="20" cy="44" r="10.5" />
+          <circle cx="44" cy="44" r="10.5" />
+        </g>
+        <g fill="currentColor">
+          <circle cx="20" cy="20" r="3.4" />
+          <circle cx="44" cy="20" r="3.4" />
+          <circle cx="20" cy="44" r="3.4" />
+          <circle cx="44" cy="44" r="3.4" />
+        </g>
+      </symbol>
+
+      <!-- Nyansapo: Nó da Sabedoria (KNUST) — Engenhosidade, inteligência e resolução -->
+      <symbol id="adinkra-nyansapo" viewBox="0 0 64 64">
+        <g fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 22 C8 14, 16 6, 24 14 L50 40 C58 48, 50 56, 42 50 L14 22 Z" />
+          <path d="M50 22 C56 14, 48 6, 40 14 L14 40 C6 48, 14 56, 22 50 L50 22 Z" />
+          <rect x="27" y="27" width="10" height="10" transform="rotate(45 32 32)" fill="currentColor" stroke="none" />
+        </g>
+      </symbol>
+
+      <!-- Eban: Cerca losangular entrelaçada — Segurança, perímetro protegido e cuidado -->
+      <symbol id="adinkra-eban" viewBox="0 0 64 64">
+        <g transform="rotate(45 32 32)" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square">
+          <rect x="14" y="14" width="36" height="36" />
+          <line x1="26" y1="14" x2="26" y2="50" />
+          <line x1="38" y1="14" x2="38" y2="50" />
+          <line x1="14" y1="26" x2="50" y2="26" />
+          <line x1="14" y1="38" x2="50" y2="38" />
+        </g>
+      </symbol>
+
+      <!-- Nkonsonkonson: Elos de corrente — Unidade, conexão segura e resiliência -->
+      <symbol id="adinkra-nkonsonkonson" viewBox="0 0 64 64">
+        <g fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="21" width="26" height="22" rx="11" />
+          <rect x="30" y="21" width="26" height="22" rx="11" />
+          <circle cx="32" cy="32" r="3" fill="currentColor" stroke="none" />
+        </g>
+      </symbol>
+
+      <!-- Sankofa: Coração geométrico com espirais — "Volte e busque" (Histórico e aprendizado) -->
+      <symbol id="adinkra-sankofa" viewBox="0 0 64 64">
+        <g fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 54 C14 42, 10 26, 16 17 C21 10, 30 12, 31 20 C32 25, 27 28, 23 26 C20 24, 21 20, 24 20" />
+          <path d="M32 54 C50 42, 54 26, 48 17 C43 10, 34 12, 33 20 C32 25, 37 28, 41 26 C44 24, 43 20, 40 20" />
+          <line x1="22" y1="54" x2="42" y2="54" />
+        </g>
+      </symbol>
+
+      <!-- Ícone de Microfone limpo -->
+      <symbol id="icon-mic" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="2" width="6" height="12" rx="3" />
+          <path d="M5 10a7 7 0 0 0 14 0" />
+          <line x1="12" y1="17" x2="12" y2="22" />
+          <line x1="8" y1="22" x2="16" y2="22" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Faixa arquitetônica Kente (4px) -->
+  <div class="kente-strip" aria-hidden="true"></div>
+
   <div class="app-shell">
-    <aside class="sidebar">
+    <!-- SIDEBAR MODELO 1: SOBERANIA OBSCURA -->
+    <aside class="sidebar" aria-label="Menu principal e telemetria local">
       <div class="brand">
-        <div class="brand-badge">AE</div>
+        <div class="brand-emblem" title="Adinkrahene — Soberania, Liderança e Excelência">
+          <svg aria-hidden="true"><use href="#adinkra-adinkrahene" /></svg>
+        </div>
         <div>
           <h1>Aegis Local AI</h1>
-          <p class="muted">100% Offline · Multi-Agentes · AppSec</p>
+          <p class="brand-sub">100% OFFLINE · SOBERANO</p>
         </div>
       </div>
 
       <nav class="nav-tabs" aria-label="Navegação principal">
-        <button class="nav-btn active" data-tab="chat">Chat Multi-Agentes</button>
-        <button class="nav-btn" data-tab="rag">Base Offline (RAG)</button>
-        <button class="nav-btn" data-tab="appsec">Auditor AppSec (P0/P1/P2)</button>
-        <button class="nav-btn" data-tab="remote">Acesso Remoto &amp; Status</button>
+        <button class="nav-btn active" data-tab="chat" type="button" aria-current="page">
+          <svg class="nav-glyph" aria-hidden="true"><use href="#adinkra-nyansapo" /></svg>
+          <span class="nav-label-wrap">
+            <span class="nav-text">Chat Multi-Agentes</span>
+            <span class="nav-sub">Nyansapo · Voz &amp; IA</span>
+          </span>
+        </button>
+
+        <button class="nav-btn" data-tab="pc" type="button">
+          <svg class="nav-glyph" aria-hidden="true"><use href="#adinkra-matemasie" /></svg>
+          <span class="nav-label-wrap">
+            <span class="nav-text">Operador PC &amp; Voz</span>
+            <span class="nav-sub">Mate Masie · Ações Locais</span>
+          </span>
+        </button>
+
+        <button class="nav-btn" data-tab="rag" type="button">
+          <svg class="nav-glyph" aria-hidden="true"><use href="#adinkra-sankofa" /></svg>
+          <span class="nav-label-wrap">
+            <span class="nav-text">Base Offline (RAG)</span>
+            <span class="nav-sub">Mate Masie · Cofre SQLite</span>
+          </span>
+        </button>
+
+        <button class="nav-btn" data-tab="appsec" type="button">
+          <svg class="nav-glyph" aria-hidden="true"><use href="#adinkra-eban" /></svg>
+          <span class="nav-label-wrap">
+            <span class="nav-text">Auditor AppSec</span>
+            <span class="nav-sub">Eban · Perímetro P0/P1/P2</span>
+          </span>
+        </button>
+
+        <button class="nav-btn" data-tab="remote" type="button">
+          <svg class="nav-glyph" aria-hidden="true"><use href="#adinkra-nkonsonkonson" /></svg>
+          <span class="nav-label-wrap">
+            <span class="nav-text">Remoto &amp; Status</span>
+            <span class="nav-sub">Nkonsonkonson · VPN</span>
+          </span>
+        </button>
       </nav>
 
-      <div class="status-card">
+      <div class="status-card" aria-label="Telemetria do motor local">
+        <div class="card-kicker">
+          <span>TELEMETRIA LOCAL</span>
+          <span class="live-dot">● LIVE</span>
+        </div>
         <div class="status-row">
           <span class="label">Ollama Offline</span>
           <span id="ollama-pill" class="pill pill-warn">Verificando...</span>
+        </div>
+        <div class="status-row">
+          <span class="label">Operador PC</span>
+          <span id="pc-status-pill" class="pill pill-ok">Ativo Local</span>
         </div>
         <div class="status-row">
           <span class="label">Documentos RAG</span>
@@ -44,75 +174,221 @@
       </div>
 
       <div class="auth-card" id="auth-card" hidden>
-        <label for="token-input">Token de Acesso Remoto (Bearer)</label>
+        <div class="card-kicker"><span>ACESSO REMOTO</span><span>BEARER</span></div>
+        <label for="token-input" class="small muted">Token de Acesso Remoto (Tailscale)</label>
         <input id="token-input" type="password" placeholder="Cole seu AEGIS_ACCESS_TOKEN" />
-        <button id="save-token-btn" class="btn-secondary">Salvar Token</button>
+        <button id="save-token-btn" class="btn-secondary" type="button">Salvar Token</button>
+      </div>
+
+      <!-- Selo Cultural Mate Masie + Acesso ao Léxico Adinkra -->
+      <button class="adinkra-card" id="open-lexicon-btn" type="button" aria-label="Abrir Léxico Adinkra com significados dos símbolos">
+        <div class="adinkra-card-head">
+          <svg id="sidebar-adinkra-svg" aria-hidden="true"><use id="sidebar-adinkra-use" href="#adinkra-matemasie" /></svg>
+          <div>
+            <span class="adinkra-name" id="sidebar-adinkra-name">Mate Masie</span>
+            <span class="adinkra-twi" id="sidebar-adinkra-twi">“O que ouço, eu guardo” · Akan</span>
+          </div>
+        </div>
+        <p class="adinkra-meaning" id="sidebar-adinkra-desc">
+          Sabedoria, memória e escuta ativa. Clique para ver o Léxico Adinkra completo.
+        </p>
+      </button>
+
+      <!-- Controles de Acessibilidade -->
+      <div class="a11y-bar" role="group" aria-label="Preferências de acessibilidade">
+        <button id="toggle-contrast-btn" class="a11y-btn" type="button" aria-pressed="false">Alto Contraste</button>
+        <button id="toggle-motion-btn" class="a11y-btn" type="button" aria-pressed="false">Menos Animação</button>
       </div>
     </aside>
 
-    <main class="main-panel">
-      <!-- TAB 1: CHAT MULTI-AGENTES -->
-      <section id="tab-chat" class="tab-view active">
+    <!-- PAINEL PRINCIPAL -->
+    <main class="main-panel" id="main-content">
+      <!-- ==================== TAB 1: CHAT MULTI-AGENTES + VOZ ==================== -->
+      <section id="tab-chat" class="tab-view active" aria-labelledby="heading-chat">
         <header class="view-header">
-          <div>
-            <h2>Workspace Multi-Agentes Offline</h2>
-            <p class="muted">Converse com seus 3 agentes locais conectados ao banco RAG SQLite (FTS5 + embeddings).</p>
+          <div class="view-title-group">
+            <div class="view-symbol-box" title="Mate Masie — O que ouço, eu guardo">
+              <svg aria-hidden="true"><use href="#adinkra-matemasie" /></svg>
+            </div>
+            <div>
+              <p class="view-eyebrow">MATE MASIE · “O QUE OUÇO, EU GUARDO” · NYANSAPO</p>
+              <h2 id="heading-chat">Workspace Multi-Agentes Offline</h2>
+              <p class="muted">Converse por texto ou voz (PT-BR), consulte o cofre RAG SQLite ou dê comandos diretos no seu PC.</p>
+            </div>
           </div>
+
           <div class="header-controls">
-            <select id="agent-select" aria-label="Selecionar Agente">
+            <select id="agent-select" class="sr-only-select" aria-label="Selecionar Agente">
               <option value="rag">Agente Conhecimento (RAG Offline)</option>
               <option value="coder">Agente Engenheiro &amp; Automação</option>
               <option value="appsec">Agente AppSec (Hacker do Bem Defensivo)</option>
             </select>
-            <label class="toggle-chip">
+            <label class="toggle-chip" title="Consultar base SQLite FTS5 + vetores antes de responder">
               <input type="checkbox" id="use-rag-toggle" checked />
-              <span>Usar RAG Offline</span>
+              <span>RAG Offline</span>
             </label>
-            <button id="new-chat-btn" class="btn-secondary">Nova Conversa</button>
+            <label class="toggle-chip" title="Reconhece comandos como 'abrir google', 'abrir pasta downloads', 'abrir você' e 'anotar:' direto no chat">
+              <input type="checkbox" id="use-pc-toggle" checked />
+              <span>Comandos PC</span>
+            </label>
+            <label class="toggle-chip" title="Ler respostas em voz alta usando síntese local do navegador">
+              <input type="checkbox" id="voice-reply-toggle" />
+              <span>Voz (TTS)</span>
+            </label>
+            <button id="new-chat-btn" class="btn-secondary" type="button">Nova Sessão</button>
           </div>
         </header>
 
-        <div id="chat-messages" class="chat-feed"></div>
+        <!-- Seletor visual dos 3 Agentes (sincronizado com #agent-select) -->
+        <div class="agent-roster" role="radiogroup" aria-label="Escolher agente especialista">
+          <button type="button" class="agent-tile active" data-agent="rag" aria-checked="true" role="radio">
+            <span class="agent-icon"><svg aria-hidden="true"><use href="#adinkra-matemasie" /></svg></span>
+            <span>
+              <span class="agent-name">Conhecimento RAG</span>
+              <span class="agent-role">Mate Masie · Memória Offline</span>
+            </span>
+          </button>
+          <button type="button" class="agent-tile" data-agent="coder" aria-checked="false" role="radio">
+            <span class="agent-icon"><svg aria-hidden="true"><use href="#adinkra-nyansapo" /></svg></span>
+            <span>
+              <span class="agent-name">Engenheiro &amp; Automação</span>
+              <span class="agent-role">Nyansapo · Código &amp; Scripts</span>
+            </span>
+          </button>
+          <button type="button" class="agent-tile" data-agent="appsec" aria-checked="false" role="radio">
+            <span class="agent-icon"><svg aria-hidden="true"><use href="#adinkra-eban" /></svg></span>
+            <span>
+              <span class="agent-name">AppSec Defensivo</span>
+              <span class="agent-role">Eban · Hacker do Bem</span>
+            </span>
+          </button>
+        </div>
+
+        <div id="chat-messages" class="chat-feed" aria-live="polite"></div>
 
         <form id="chat-form" class="chat-composer">
-          <textarea id="chat-input" rows="2" placeholder="Pergunte sobre sua base offline, peça revisão de código ou modelagem OWASP Top 10..."></textarea>
+          <button type="button" id="chat-mic-btn" class="btn-mic" aria-label="Falar comando ou pergunta por voz (PT-BR)" title="Falar no microfone (PT-BR)">
+            <svg aria-hidden="true"><use href="#icon-mic" /></svg>
+            <span id="chat-mic-label">Falar</span>
+          </button>
+          <textarea id="chat-input" rows="2" aria-label="Mensagem ou comando para o Aegis" placeholder="Fale ou digite: 'abrir google', 'abrir pasta downloads', 'abrir você', 'anotar: ...' ou pergunte ao seu banco offline..."></textarea>
           <button type="submit" class="btn-primary" id="send-btn">Enviar</button>
         </form>
+        <p id="voice-status" class="muted small" aria-live="polite"></p>
       </section>
 
-      <!-- TAB 2: BASE GIGANTE OFFLINE (RAG) -->
-      <section id="tab-rag" class="tab-view">
+      <!-- ==================== TAB 2: OPERADOR PC & VOZ ==================== -->
+      <section id="tab-pc" class="tab-view" aria-labelledby="heading-pc">
         <header class="view-header">
-          <div>
-            <h2>Banco de Dados Gigante Offline (RAG Híbrido)</h2>
-            <p class="muted">Indexe PDFs, livros técnicos, relatórios, CSVs e código-fonte com deduplicação SHA-256 + SQLite FTS5 + vetores locais.</p>
+          <div class="view-title-group">
+            <div class="view-symbol-box" title="Mate Masie — O que ouço, eu guardo">
+              <svg aria-hidden="true"><use href="#adinkra-matemasie" /></svg>
+            </div>
+            <div>
+              <p class="view-eyebrow">MATE MASIE · COMANDOS POR VOZ &amp; ALLOWLIST EBAN</p>
+              <h2 id="heading-pc">Operador Local no PC (Fale ou Digite)</h2>
+              <p class="muted">Abra pastas, Google, Antigravity/Gemini, apps confiáveis e salve notas na memória offline sem shell inseguro.</p>
+            </div>
+          </div>
+          <span class="pill pill-gold">Zero Shell · Auditado no SQLite</span>
+        </header>
+
+        <div class="card">
+          <div class="card-kicker"><span>COMANDO NATURAL (VOZ OU TEXTO)</span><span>PT-BR</span></div>
+          <form id="pc-command-form" class="inline-form">
+            <button type="button" id="pc-mic-btn" class="btn-mic" aria-label="Ditar comando para o PC" title="Falar comando no microfone (PT-BR)">
+              <svg aria-hidden="true"><use href="#icon-mic" /></svg>
+              <span id="pc-mic-label">Falar</span>
+            </button>
+            <input id="pc-command-input" type="text" placeholder="Ex: abrir google | abrir pasta downloads | abrir você | pesquisar no google FastAPI | abrir vscode" required />
+            <button type="submit" class="btn-primary" id="pc-exec-btn">Executar</button>
+          </form>
+          <p id="pc-feedback" class="feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-kicker"><span>ATALHOS WEB &amp; IA</span><span>HTTPS SEGURO</span></div>
+            <div class="shortcut-grid">
+              <button type="button" class="shortcut-btn" data-pc-cmd="abrir google">Abrir Google</button>
+              <button type="button" class="shortcut-btn accent-gold" data-pc-cmd="abrir você">Abrir Você (IA)</button>
+              <button type="button" class="shortcut-btn" data-pc-cmd="abrir github">GitHub Caio</button>
+              <button type="button" class="shortcut-btn" data-pc-cmd="abrir abbalog">Abba Log App</button>
+              <button type="button" class="shortcut-btn" data-pc-cmd="abrir youtube">YouTube</button>
+              <button type="button" class="shortcut-btn" data-pc-cmd="abrir whatsapp">WhatsApp Web</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-kicker"><span>PASTAS &amp; APPS NO WINDOWS</span><span>ALLOWLIST EBAN</span></div>
+            <div class="shortcut-grid">
+              <button type="button" class="shortcut-btn accent-cyan" data-pc-cmd="abrir pasta aegis">Pasta Aegis</button>
+              <button type="button" class="shortcut-btn" data-pc-cmd="abrir pasta downloads">Downloads</button>
+              <button type="button" class="shortcut-btn" data-pc-cmd="abrir pasta documentos">Documentos</button>
+              <button type="button" class="shortcut-btn" data-pc-cmd="abrir vscode">VS Code</button>
+              <button type="button" class="shortcut-btn" data-pc-cmd="abrir calculadora">Calculadora</button>
+              <button type="button" class="shortcut-btn" data-pc-cmd="abrir bloco de notas">Bloco de Notas</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mate-masie-panel">
+          <div class="card-kicker"><span>MATE MASIE — “O QUE OUÇO, EU GUARDO”</span><span>SALVA + INDEXA NO RAG</span></div>
+          <form id="quick-note-form" class="inline-form">
+            <input id="quick-note-input" type="text" placeholder="Escreva ou dite uma nota rápida para guardar na memória offline do Aegis..." required />
+            <button type="submit" class="btn-primary">Guardar na Memória</button>
+          </form>
+          <p id="quick-note-feedback" class="feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker"><span>TRILHA SANKOFA · AÇÕES RECENTES NO PC</span><span>SQLITE AUDIT</span></div>
+          <div id="pc-history-list" class="doc-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: BASE OFFLINE (RAG) ==================== -->
+      <section id="tab-rag" class="tab-view" aria-labelledby="heading-rag">
+        <header class="view-header">
+          <div class="view-title-group">
+            <div class="view-symbol-box" title="Mate Masie — O que ouço, eu guardo">
+              <svg aria-hidden="true"><use href="#adinkra-matemasie" /></svg>
+            </div>
+            <div>
+              <p class="view-eyebrow">MATE MASIE · COFRE LOCAL DE CONHECIMENTO</p>
+              <h2 id="heading-rag">Banco de Dados Gigante Offline (RAG Híbrido)</h2>
+              <p class="muted">Indexe PDFs, livros técnicos, relatórios, CSVs e código-fonte com deduplicação SHA-256 + SQLite FTS5 + vetores locais.</p>
+            </div>
           </div>
         </header>
 
         <div class="grid-two">
           <div class="card">
+            <div class="card-kicker"><span>INGESTÃO INDIVIDUAL</span><span>SHA-256</span></div>
             <h3>1. Enviar Arquivo (PDF, MD, TXT, CSV, Código)</h3>
             <form id="upload-form" class="stack-form">
               <input id="file-input" type="file" required />
               <input id="tags-input" type="text" placeholder="Tags opcionais (ex: owasp, pentest, python)" />
               <button type="submit" class="btn-primary">Indexar Arquivo Offline</button>
             </form>
-            <p id="upload-feedback" class="feedback"></p>
+            <p id="upload-feedback" class="feedback" aria-live="polite"></p>
           </div>
 
           <div class="card">
+            <div class="card-kicker"><span>INGESTÃO EM LOTE</span><span>ALLOWLIST</span></div>
             <h3>2. Indexar Pasta Inteira (Livros / Repositórios)</h3>
             <form id="dir-ingest-form" class="stack-form">
               <input id="dir-input" type="text" placeholder="Caminho autorizado (ex: ./knowledge ou .)" value="./knowledge" required />
               <input id="dir-tags-input" type="text" placeholder="Tags (ex: biblioteca, appsec)" value="biblioteca" />
               <button type="submit" class="btn-primary">Indexar Pasta em Lote</button>
             </form>
-            <p id="dir-feedback" class="feedback"></p>
+            <p id="dir-feedback" class="feedback" aria-live="polite"></p>
           </div>
         </div>
 
         <div class="card">
-          <h3>Busca Híbrida Instantânea no Banco Offline</h3>
+          <div class="card-kicker"><span>BUSCA HÍBRIDA</span><span>FTS5 + VETORES</span></div>
+          <h3>Busca Instantânea no Banco Offline</h3>
           <form id="rag-search-form" class="inline-form">
             <input id="rag-search-input" type="text" placeholder="Ex: OWASP broken access control, PBKDF2, allowlist..." required />
             <button type="submit" class="btn-secondary">Pesquisar Chunks</button>
@@ -121,18 +397,26 @@
         </div>
 
         <div class="card">
+          <div class="card-kicker"><span>DOCUMENTOS NO COFRE</span><span>SANKOFA</span></div>
           <h3>Documentos Indexados no Cofre Local</h3>
           <div id="rag-doc-list" class="doc-list"></div>
         </div>
       </section>
 
-      <!-- TAB 3: AUDITOR APPSEC DEFENSIVO -->
-      <section id="tab-appsec" class="tab-view">
+      <!-- ==================== TAB 4: AUDITOR APPSEC DEFENSIVO ==================== -->
+      <section id="tab-appsec" class="tab-view" aria-labelledby="heading-appsec">
         <header class="view-header">
-          <div>
-            <h2>Auditor AppSec Defensivo ("Hacker do Bem" Autorizado)</h2>
-            <p class="muted">Varredura estática P0/P1/P2 (OWASP Top 10 + CWE + segredos) com allowlist obrigatória e exportação de laudo executivo em PDF.</p>
+          <div class="view-title-group">
+            <div class="view-symbol-box" title="Eban — Cerca Protetora">
+              <svg aria-hidden="true"><use href="#adinkra-eban" /></svg>
+            </div>
+            <div>
+              <p class="view-eyebrow">EBAN · PERÍMETRO PROTETOR &amp; DEFESA ATIVA</p>
+              <h2 id="heading-appsec">Auditor AppSec Defensivo (“Hacker do Bem” Autorizado)</h2>
+              <p class="muted">Varredura estática P0/P1/P2 (OWASP Top 10 + CWE + segredos) com allowlist obrigatória e laudo executivo em PDF.</p>
+            </div>
           </div>
+          <span class="pill pill-gold">Allowlist Fail-Closed</span>
         </header>
 
         <div class="card">
@@ -140,8 +424,8 @@
             <input id="audit-target-input" type="text" placeholder="Diretório autorizado (ex: . ou caminho dentro da allowlist)" value="." required />
             <button type="submit" class="btn-primary" id="audit-btn">Executar Auditoria AppSec</button>
           </form>
-          <p class="muted small">Alvos autorizados configurados em <code>AEGIS_ALLOWED_AUDIT_ROOTS</code>: <span id="allowed-roots-display"></span></p>
-          <p id="audit-feedback" class="feedback"></p>
+          <p class="muted small" style="margin-top:8px;">Alvos autorizados em <code>AEGIS_ALLOWED_AUDIT_ROOTS</code>: <span id="allowed-roots-display"></span></p>
+          <p id="audit-feedback" class="feedback" aria-live="polite"></p>
         </div>
 
         <div id="audit-result-panel" class="card" hidden>
@@ -156,50 +440,124 @@
             </div>
           </div>
           <div class="sev-strip">
-            <span class="sev-box p0">P0 Crítico: <strong id="count-p0">0</strong></span>
-            <span class="sev-box p1">P1 Alto: <strong id="count-p1">0</strong></span>
-            <span class="sev-box p2">P2 Médio: <strong id="count-p2">0</strong></span>
+            <span class="sev-box p0"><span>P0 Crítico</span><strong id="count-p0">0</strong></span>
+            <span class="sev-box p1"><span>P1 Alto</span><strong id="count-p1">0</strong></span>
+            <span class="sev-box p2"><span>P2 Médio</span><strong id="count-p2">0</strong></span>
           </div>
           <div id="audit-findings-list" class="findings-list"></div>
         </div>
 
         <div class="card">
+          <div class="card-kicker"><span>SANKOFA · MEMÓRIA DE AUDITORIAS</span><span>HISTÓRICO</span></div>
           <h3>Histórico de Auditorias Salvas</h3>
           <div id="audit-history-list" class="doc-list"></div>
         </div>
       </section>
 
-      <!-- TAB 4: ACESSO REMOTO & STATUS -->
-      <section id="tab-remote" class="tab-view">
+      <!-- ==================== TAB 5: ACESSO REMOTO & STATUS ==================== -->
+      <section id="tab-remote" class="tab-view" aria-labelledby="heading-remote">
         <header class="view-header">
-          <div>
-            <h2>Acesso Local, Remoto Seguro (Tailscale) &amp; Modelos Ollama</h2>
-            <p class="muted">Sua IA roda privada no seu PC Windows (16 GB RAM CPU) e pode ser acessada do celular via VPN criptografada sem abrir portas.</p>
+          <div class="view-title-group">
+            <div class="view-symbol-box" title="Nkonsonkonson — Elos de Corrente">
+              <svg aria-hidden="true"><use href="#adinkra-nkonsonkonson" /></svg>
+            </div>
+            <div>
+              <p class="view-eyebrow">NKONSONKONSON · CONEXÃO INQUEBRÁVEL</p>
+              <h2 id="heading-remote">Acesso Local, Remoto Seguro (Tailscale) &amp; Modelos Ollama</h2>
+              <p class="muted">Sua IA roda privada no seu PC Windows (16 GB RAM CPU) e pode ser acessada do celular via VPN criptografada sem abrir portas.</p>
+            </div>
           </div>
         </header>
 
         <div class="grid-two">
           <div class="card">
-            <h3>Modelos Configurados (Perfil 16 GB RAM CPU)</h3>
+            <div class="card-kicker"><span>PERFIL 16 GB RAM CPU</span><span>OLLAMA</span></div>
+            <h3>Modelos Configurados</h3>
             <ul id="models-list" class="info-list"></ul>
           </div>
           <div class="card">
-            <h3>Scanners AppSec Detectados no PC</h3>
+            <div class="card-kicker"><span>MOTOR APPSEC</span><span>SCANNERS</span></div>
+            <h3>Scanners Detectados no PC</h3>
             <ul id="scanners-list" class="info-list"></ul>
           </div>
         </div>
 
         <div class="card">
+          <div class="card-kicker"><span>WIREGUARD VPN</span><span>PASSO A PASSO</span></div>
           <h3>Como acessar do celular de qualquer lugar com segurança (Tailscale)</h3>
           <ol class="steps-list">
             <li>Instale o <strong>Tailscale</strong> (gratuito para uso pessoal) no seu PC Windows e no celular (Android/iOS) usando a mesma conta.</li>
             <li>No arquivo <code>.env</code>, defina <code>AEGIS_REMOTE_MODE=true</code>, <code>AEGIS_HOST=0.0.0.0</code> e gere um <code>AEGIS_ACCESS_TOKEN</code> forte (mínimo 16 caracteres).</li>
-            <li>Inicie o Aegis com <code>scripts\start_windows.bat</code>.</li>
-            <li>No celular (com Tailscale ligado), abra <code>http://IP-TAILSCALE-DO-SEU-PC:8787</code> e cole seu token. Todo o tráfego passa criptografado via WireGuard.</li>
+            <li>Inicie o Aegis com <code>scripts\start_windows.bat</code>. Por segurança, o Operador PC fica bloqueado no modo remoto salvo se você habilitar <code>AEGIS_ALLOW_REMOTE_PC_ACTIONS=true</code>.</li>
+            <li>No celular (com Tailscale ligado), abra <code>http://IP-TAILSCALE-DO-SEU-PC:8787</code> e cole seu token.</li>
           </ol>
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- MODAL DO LÉXICO ADINKRA -->
+  <div class="lexicon-backdrop" id="lexicon-modal" role="dialog" aria-modal="true" aria-labelledby="lex-title" hidden>
+    <div class="lexicon-modal">
+      <div class="lex-modal-top">
+        <div>
+          <p class="view-eyebrow">PATRIMÔNIO AKAN · GANA &amp; COSTA DO MARFIM</p>
+          <h2 id="lex-title">Léxico Adinkra Aplicado ao Aegis Local AI</h2>
+        </div>
+        <button type="button" class="btn-secondary" id="close-lexicon-btn">Fechar</button>
+      </div>
+      <p class="muted small">Cada símbolo Adinkra legítimo foi escolhido pelo seu significado filosófico original e conectado diretamente à função correspondente na plataforma.</p>
+
+      <div class="lexicon-grid">
+        <article class="lex-item lex-highlight">
+          <div class="lex-head">
+            <svg aria-hidden="true"><use href="#adinkra-matemasie" /></svg>
+            <div><strong>Mate Masie</strong><div class="muted small">“O que ouço, eu guardo”</div></div>
+          </div>
+          <p class="small">Sabedoria, memória e escuta ativa. Guia o <strong>Cofre RAG Offline</strong> e o <strong>Operador PC por Voz &amp; Notas</strong>.</p>
+        </article>
+
+        <article class="lex-item">
+          <div class="lex-head">
+            <svg aria-hidden="true"><use href="#adinkra-adinkrahene" /></svg>
+            <div><strong>Adinkrahene</strong><div class="muted small">“Rei dos símbolos”</div></div>
+          </div>
+          <p class="small">Autoridade, soberania e excelência. Emblema mestre do <strong>Aegis Local AI</strong>.</p>
+        </article>
+
+        <article class="lex-item">
+          <div class="lex-head">
+            <svg aria-hidden="true"><use href="#adinkra-nyansapo" /></svg>
+            <div><strong>Nyansapo</strong><div class="muted small">“Nó da Sabedoria”</div></div>
+          </div>
+          <p class="small">Engenhosidade e inteligência técnica (selo da KNUST, Gana). Representa o <strong>Chat Multi-Agentes &amp; Engenheiro</strong>.</p>
+        </article>
+
+        <article class="lex-item">
+          <div class="lex-head">
+            <svg aria-hidden="true"><use href="#adinkra-eban" /></svg>
+            <div><strong>Eban</strong><div class="muted small">“Cerca Protetora”</div></div>
+          </div>
+          <p class="small">Segurança, perímetro protegido e cuidado. Representa o <strong>Auditor AppSec P0/P1/P2</strong> e os guardrails.</p>
+        </article>
+
+        <article class="lex-item">
+          <div class="lex-head">
+            <svg aria-hidden="true"><use href="#adinkra-nkonsonkonson" /></svg>
+            <div><strong>Nkonsonkonson</strong><div class="muted small">“Elos de Corrente”</div></div>
+          </div>
+          <p class="small">Unidade, resiliência e vínculo forte. Representa o <strong>Acesso Remoto Seguro (Tailscale VPN)</strong>.</p>
+        </article>
+
+        <article class="lex-item">
+          <div class="lex-head">
+            <svg aria-hidden="true"><use href="#adinkra-sankofa" /></svg>
+            <div><strong>Sankofa</strong><div class="muted small">“Volte e busque”</div></div>
+          </div>
+          <p class="small">Aprender com o passado para construir o futuro. Representa o <strong>Histórico de Sessões, Ações e Auditorias</strong>.</p>
+        </article>
+      </div>
+    </div>
   </div>
 
   <script src="/static/app.js"></script>

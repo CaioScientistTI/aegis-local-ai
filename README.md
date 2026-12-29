@@ -11,11 +11,13 @@ Plataforma individual de **Agentes de IA 100% offline**, **Banco de Dados RAG H�
 
 ---
 
-## Interface real (PC & Celular via Tailscale)
+## Interface real (Soberania Obscura · Afro-Tech & Adinkra)
 
-| Workspace Multi-Agentes + RAG Offline | Auditor AppSec P0/P1/P2 + Laudo PDF |
-| :---: | :---: |
-| ![Workspace Multi-Agentes Aegis Local AI](docs/screenshots/aegis-workspace.png) | ![Auditor AppSec P0/P1/P2 Aegis Local AI](docs/screenshots/aegis-appsec-audit.png) |
+Identidade visual autoral inspirada em arquitetura contemporânea e **símbolos Adinkra legítimos** (tradição Akan — *Adinkrahene*, *Mate Masie*, *Nyansapo*, *Eban*, *Nkonsonkonson* e *Sankofa*), com paleta preto profundo, ouro Asante, terracota, verde e ciano, controles de **Alto Contraste** / **Menos Animação** e **Léxico Adinkra** integrado.
+
+| Workspace Multi-Agentes + Voz (PT-BR) | Operador PC & Notas Mate Masie | Auditor AppSec P0/P1/P2 + PDF |
+| :---: | :---: | :---: |
+| ![Workspace Multi-Agentes Aegis Local AI](docs/screenshots/aegis-workspace.png) | ![Operador PC Seguro Aegis Local AI](docs/screenshots/aegis-pc-operator.png) | ![Auditor AppSec P0/P1/P2 Aegis Local AI](docs/screenshots/aegis-appsec-audit.png) |
 
 ---
 
@@ -24,10 +26,12 @@ Plataforma individual de **Agentes de IA 100% offline**, **Banco de Dados RAG H�
 ```mermaid
 flowchart LR
     Device["PC Local (127.0.0.1) ou Celular via Tailscale WireGuard VPN"] --> Auth["FastAPI + Bearer Auth Fail-Closed"]
-    Auth --> UI["Web UI Responsiva (zero innerHTML)"]
+    Auth --> UI["Web UI Soberania Obscura (Voz PT-BR + zero innerHTML)"]
     Auth --> Agents["Orquestrador (3 Agentes: RAG · Engenheiro · AppSec)"]
+    Auth --> PC["Operador PC Seguro (Allowlist · Zero Shell · Notas Mate Masie)"]
     Auth --> Scanner["Auditor AppSec P0/P1/P2 + Allowlist Anti-Traversal"]
     Agents --> RAG["Motor RAG Híbrido (SQLite WAL + FTS5 BM25 + Vetores)"]
+    PC --> RAG
     Agents --> LLM["LLMRouter: Ollama Offline (padrão) / Cloud Turbo (opcional)"]
     Scanner --> PDF["Laudo Executivo PDF (ReportLab) + AuditLog Imutável"]
 ```
@@ -39,9 +43,10 @@ flowchart LR
 | Módulo | Implementação técnica verificável |
 | --- | --- |
 | **3 Agentes Especializados** | **Agente Conhecimento (RAG)** com citações verificáveis `[Fonte: arquivo #chunk]`, **Agente Engenheiro & Automação** e **Agente AppSec Defensivo** (OWASP Top 10 / CWE) em [`aegis/agents.py`](aegis/agents.py). |
+| **Operador PC por Voz & Texto (Mate Masie)** | Fale no microfone (Web Speech API PT-BR) ou digite comandos como `abrir google`, `abrir pasta downloads`, `abrir você`, `pesquisar no google ...`, `abrir vscode` ou `anotar: ...` (salva em Markdown e indexa na hora no RAG). Sem `shell=True`, bloqueado por padrão em modo remoto e auditado em [`aegis/pc_actions.py`](aegis/pc_actions.py). |
 | **Banco de Dados Gigante Offline (RAG)** | **SQLite em modo WAL + FTS5 BM25 + similaridade de cosseno** com embeddings locais (`nomic-embed-text`). Indexa arquivos individuais ou pastas inteiras (`.pdf`, `.md`, `.txt`, `.csv`, `.py`, `.ts`, `.js`, `.c`, `.cpp`, `.cs`, `.sql`) com **deduplicação SHA-256** em [`aegis/rag.py`](aegis/rag.py). |
 | **Auditor AppSec ("Hacker do Bem" Ético)** | **15 regras determinísticas P0/P1/P2** mapeadas para OWASP Top 10 e CWE + integração automática opcional com `bandit` e `gitleaks`, redação automática de segredos no laudo, score 0–100 e **exportação em PDF** ([`scanner.py`](aegis/security/scanner.py) e [`report_pdf.py`](aegis/security/report_pdf.py)). |
-| **Guardrails Éticos & Segurança Fail-Closed** | **Allowlist obrigatória (`AEGIS_ALLOWED_AUDIT_ROOTS`)** bloqueando Path Traversal (`../`), escapes de symlink e diretórios sensíveis (`/etc`, `.ssh`) com `HTTP 403` + `audit_logs` imutável ([`guardrails.py`](aegis/security/guardrails.py)). Modo remoto/rede **recusa iniciar** sem `AEGIS_ACCESS_TOKEN` forte (`>= 16 chars`). |
+| **Guardrails Éticos & Segurança Fail-Closed** | **Allowlist obrigatória (`AEGIS_ALLOWED_AUDIT_ROOTS`)** bloqueando Path Traversal (`../`), escapes de symlink e diretórios sensíveis (`/etc`, `C:\Windows`, `.ssh`) com `HTTP 403` + `audit_logs` imutável ([`guardrails.py`](aegis/security/guardrails.py)). Modo remoto/rede **recusa iniciar** sem `AEGIS_ACCESS_TOKEN` forte (`>= 16 chars`). |
 | **Auto-Auditoria Limpa** | A própria suíte de CI executa o Auditor AppSec sobre o pacote `aegis/` e valida **score 100/100 (0 P0, 0 P1)** em [`tests/test_appsec_scanner.py`](tests/test_appsec_scanner.py). |
 | **100% Offline + Modo Turbo Opcional** | Roda offline com **Ollama** (`llama3.2:3b`, `qwen2.5-coder:7b`, `nomic-embed-text` para PC 16 GB RAM CPU) e continua operacional em modo determinístico mesmo se o Ollama estiver parado. Aceita opcionalmente endpoint OpenAI-compatível (Gemini/Groq/OpenRouter) via `.env`. |
 

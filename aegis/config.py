@@ -49,6 +49,9 @@ class Settings:
     cloud_base_url: str
     cloud_api_key: str
     cloud_model: str
+    allow_pc_actions: bool = True
+    allow_remote_pc_actions: bool = False
+    assistant_url: str = "https://gemini.google.com"
 
     def validate_security(self) -> None:
         """Fail-closed: impede exposição em rede sem token de acesso forte."""
@@ -116,4 +119,7 @@ def load_settings(base_dir: Path | None = None) -> Settings:
         cloud_base_url=os.getenv("AEGIS_CLOUD_BASE_URL", "").strip().rstrip("/"),
         cloud_api_key=os.getenv("AEGIS_CLOUD_API_KEY", "").strip(),
         cloud_model=os.getenv("AEGIS_CLOUD_MODEL", "").strip(),
+        allow_pc_actions=_parse_bool(os.getenv("AEGIS_ALLOW_PC_ACTIONS"), default=True),
+        allow_remote_pc_actions=_parse_bool(os.getenv("AEGIS_ALLOW_REMOTE_PC_ACTIONS"), default=False),
+        assistant_url=os.getenv("AEGIS_ASSISTANT_URL", "https://gemini.google.com").strip() or "https://gemini.google.com",
     )

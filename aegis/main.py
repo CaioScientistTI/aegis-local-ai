@@ -16,6 +16,7 @@ from aegis.agents import AgentOrchestrator
 from aegis.config import Settings, load_settings
 from aegis.database import VaultDatabase
 from aegis.llm import LLMRouter
+from aegis.pc_actions import LocalPCOperator, PCActionPolicyError
 from aegis.rag import HybridRAGEngine
 from aegis.security.guardrails import AuthorizationScopeError, resolve_authorized_path
 from aegis.security.report_pdf import generate_audit_pdf_bytes
@@ -28,7 +29,13 @@ class ChatRequest(BaseModel):
     conversation_id: str | None = None
     use_rag: bool = True
     use_cloud_turbo: bool = False
+    allow_pc_dispatch: bool = False
     top_k: int = Field(default=5, ge=1, le=20)
+
+
+class PCCommandRequest(BaseModel):
+    command: str = Field(min_length=1, max_length=1000)
+    dry_run: bool = False
 
 
 class DirectoryIngestRequest(BaseModel):
@@ -51,6 +58,17 @@ def create_app(settings: Settings | None = None, seed_knowledge: bool = True) ->
     rag = HybridRAGEngine(db=db, llm=llm)
     orchestrator = AgentOrchestrator(settings=cfg, db=db, rag=rag, llm=llm)
     auditor = AppSecAuditor(db=db, allowed_roots=cfg.allowed_audit_roots)
+    pc_operator = LocalPCOperator(
+        db=db,
+        rag=rag,
+        project_root=cfg.project_root,
+        knowledge_dir=cfg.knowledge_dir,
+        allowed_roots=cfg.allowed_audit_roots,
+        allow_pc_actions=cfg.allow_pc_actions,
+        remote_mode=cfg.remote_mode,
+        allow_remote_pc_actions=cfg.allow_remote_pc_actions,
+        assistant_url=cfg.assistant_url,
+    )
 
     if seed_knowledge and cfg.knowledge_dir.is_dir():
         # Indexa base inicial offline de forma idempotente (SHA-256 ignora arquivos já indexados)
@@ -59,7 +77,7 @@ def create_app(settings: Settings | None = None, seed_knowledge: bool = True) ->
     app = FastAPI(
         title="Aegis Local AI",
         version=__version__,
-        description="Plataforma pessoal 100% offline de Agentes de IA, RAG Híbrido e Auditoria AppSec defensiva.",
+        description="Plataforma pessoal 100% offline de Agentes de IA, RAG Híbrido, Operador PC Seguro e Auditoria AppSec defensiva.",
     )
 
     def require_auth(
@@ -89,6 +107,8 @@ def create_app(settings: Settings | None = None, seed_knowledge: bool = True) ->
             "mode": "remote_protected" if cfg.remote_mode else "local_offline",
             "auth_required": bool(cfg.access_token),
             "cloud_turbo_configured": cfg.cloud_enabled,
+            "pc_actions_enabled": pc_operator.enabled,
+            "assistant_url": cfg.assistant_url,
             "ollama": ollama,
             "models": {
                 "chat": cfg.chat_model,
@@ -115,6 +135,40 @@ def create_app(settings: Settings | None = None, seed_knowledge: bool = True) ->
 
     @app.post("/api/chat", dependencies=[Depends(require_auth)])
     def chat(payload: ChatRequest) -> dict[str, Any]:
+        if payload.allow_pc_dispatch and pc_operator.parse_command(payload.message) is not None:
+            try:
+                action_result = pc_operator.execute_command(payload.message, dry_run=False)
+                return {
+                    "conversation_id": payload.conversation_id or "pc-operator",
+                    "agent_id": payload.agent_id,
+                    "reply": action_result["message"],
+                    "provider": "operador-pc-eban",
+                    "model": action_result["action"],
+                    "offline_fallback": False,
+                    "citations": [],
+                    "pc_action": action_result,
+                }
+            except PCActionPolicyError as exc:
+                return {
+                    "conversation_id": payload.conversation_id or "pc-operator",
+                    "agent_id": payload.agent_id,
+                    "reply": f"Bloqueado pelos Guardrails Eban: {exc}",
+                    "provider": "operador-pc-eban",
+                    "model": "blocked",
+                    "offline_fallback": False,
+                    "citations": [],
+                    "pc_action": {"status": "blocked", "reason": str(exc)},
+                }
+            except ValueError as exc:
+                return {
+                    "conversation_id": payload.conversation_id or "pc-operator",
+                    "agent_id": payload.agent_id,
+                    "reply": f"Não foi possível executar a ação local: {exc}",
+                    "provider": "operador-pc-eban",
+                    "model": "error",
+                    "offline_fallback": False,
+                    "citations": [],
+                }
         try:
             return orchestrator.send_message(
                 agent_id=payload.agent_id,
@@ -124,6 +178,23 @@ def create_app(settings: Settings | None = None, seed_knowledge: bool = True) ->
                 use_cloud_turbo=payload.use_cloud_turbo,
                 top_k=payload.top_k,
             )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.get("/api/pc/capabilities", dependencies=[Depends(require_auth)])
+    def pc_capabilities() -> dict[str, Any]:
+        return pc_operator.get_capabilities()
+
+    @app.get("/api/pc/history", dependencies=[Depends(require_auth)])
+    def pc_history(limit: int = Query(default=20, ge=1, le=100)) -> dict[str, Any]:
+        return {"actions": pc_operator.list_recent_actions(limit=limit)}
+
+    @app.post("/api/pc/execute", dependencies=[Depends(require_auth)])
+    def pc_execute(payload: PCCommandRequest) -> dict[str, Any]:
+        try:
+            return pc_operator.execute_command(payload.command, dry_run=payload.dry_run)
+        except PCActionPolicyError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 

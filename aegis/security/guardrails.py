@@ -14,6 +14,10 @@ FORBIDDEN_SYSTEM_PREFIXES = (
     "/dev",
     "/boot",
     "/var/run",
+    "/windows",
+    "/program files",
+    "/program files (x86)",
+    "/programdata",
 )
 FORBIDDEN_SEGMENTS = {".ssh", ".gnupg", ".aws"}
 
@@ -39,12 +43,16 @@ def resolve_authorized_path(
 
     try:
         resolved = candidate.resolve(strict=True)
-    except FileNotFoundError as exc:
+    except (FileNotFoundError, OSError) as exc:
+        _record_block(db, action, cleaned, "target_not_found")
         raise AuthorizationScopeError(f"Alvo não encontrado: {cleaned}") from exc
 
     resolved_str = str(resolved)
+    posix = resolved.as_posix().lower()
+    if len(posix) > 1 and posix[1] == ":":
+        posix = posix[2:]  # remove letra de unidade no Windows (C:)
     for forbidden in FORBIDDEN_SYSTEM_PREFIXES:
-        if resolved_str == forbidden or resolved_str.startswith(forbidden + "/"):
+        if posix == forbidden or posix.startswith(forbidden + "/"):
             _record_block(db, action, resolved_str, "forbidden_system_path")
             raise AuthorizationScopeError("Acesso bloqueado: diretórios críticos do sistema não são alvos válidos.")
 

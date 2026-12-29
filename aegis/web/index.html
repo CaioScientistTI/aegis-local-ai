@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aegis Local AI — Agentes Offline, RAG &amp; AppSec</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">AE</div>
+        <div>
+          <h1>Aegis Local AI</h1>
+          <p class="muted">100% Offline · Multi-Agentes · AppSec</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <button class="nav-btn active" data-tab="chat">Chat Multi-Agentes</button>
+        <button class="nav-btn" data-tab="rag">Base Offline (RAG)</button>
+        <button class="nav-btn" data-tab="appsec">Auditor AppSec (P0/P1/P2)</button>
+        <button class="nav-btn" data-tab="remote">Acesso Remoto &amp; Status</button>
+      </nav>
+
+      <div class="status-card">
+        <div class="status-row">
+          <span class="label">Ollama Offline</span>
+          <span id="ollama-pill" class="pill pill-warn">Verificando...</span>
+        </div>
+        <div class="status-row">
+          <span class="label">Documentos RAG</span>
+          <strong id="stat-docs">0</strong>
+        </div>
+        <div class="status-row">
+          <span class="label">Chunks Indexados</span>
+          <strong id="stat-chunks">0</strong>
+        </div>
+        <div class="status-row">
+          <span class="label">Auditorias AppSec</span>
+          <strong id="stat-audits">0</strong>
+        </div>
+      </div>
+
+      <div class="auth-card" id="auth-card" hidden>
+        <label for="token-input">Token de Acesso Remoto (Bearer)</label>
+        <input id="token-input" type="password" placeholder="Cole seu AEGIS_ACCESS_TOKEN" />
+        <button id="save-token-btn" class="btn-secondary">Salvar Token</button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <!-- TAB 1: CHAT MULTI-AGENTES -->
+      <section id="tab-chat" class="tab-view active">
+        <header class="view-header">
+          <div>
+            <h2>Workspace Multi-Agentes Offline</h2>
+            <p class="muted">Converse com seus 3 agentes locais conectados ao banco RAG SQLite (FTS5 + embeddings).</p>
+          </div>
+          <div class="header-controls">
+            <select id="agent-select" aria-label="Selecionar Agente">
+              <option value="rag">Agente Conhecimento (RAG Offline)</option>
+              <option value="coder">Agente Engenheiro &amp; Automação</option>
+              <option value="appsec">Agente AppSec (Hacker do Bem Defensivo)</option>
+            </select>
+            <label class="toggle-chip">
+              <input type="checkbox" id="use-rag-toggle" checked />
+              <span>Usar RAG Offline</span>
+            </label>
+            <button id="new-chat-btn" class="btn-secondary">Nova Conversa</button>
+          </div>
+        </header>
+
+        <div id="chat-messages" class="chat-feed"></div>
+
+        <form id="chat-form" class="chat-composer">
+          <textarea id="chat-input" rows="2" placeholder="Pergunte sobre sua base offline, peça revisão de código ou modelagem OWASP Top 10..."></textarea>
+          <button type="submit" class="btn-primary" id="send-btn">Enviar</button>
+        </form>
+      </section>
+
+      <!-- TAB 2: BASE GIGANTE OFFLINE (RAG) -->
+      <section id="tab-rag" class="tab-view">
+        <header class="view-header">
+          <div>
+            <h2>Banco de Dados Gigante Offline (RAG Híbrido)</h2>
+            <p class="muted">Indexe PDFs, livros técnicos, relatórios, CSVs e código-fonte com deduplicação SHA-256 + SQLite FTS5 + vetores locais.</p>
+          </div>
+        </header>
+
+        <div class="grid-two">
+          <div class="card">
+            <h3>1. Enviar Arquivo (PDF, MD, TXT, CSV, Código)</h3>
+            <form id="upload-form" class="stack-form">
+              <input id="file-input" type="file" required />
+              <input id="tags-input" type="text" placeholder="Tags opcionais (ex: owasp, pentest, python)" />
+              <button type="submit" class="btn-primary">Indexar Arquivo Offline</button>
+            </form>
+            <p id="upload-feedback" class="feedback"></p>
+          </div>
+
+          <div class="card">
+            <h3>2. Indexar Pasta Inteira (Livros / Repositórios)</h3>
+            <form id="dir-ingest-form" class="stack-form">
+              <input id="dir-input" type="text" placeholder="Caminho autorizado (ex: ./knowledge ou .)" value="./knowledge" required />
+              <input id="dir-tags-input" type="text" placeholder="Tags (ex: biblioteca, appsec)" value="biblioteca" />
+              <button type="submit" class="btn-primary">Indexar Pasta em Lote</button>
+            </form>
+            <p id="dir-feedback" class="feedback"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Busca Híbrida Instantânea no Banco Offline</h3>
+          <form id="rag-search-form" class="inline-form">
+            <input id="rag-search-input" type="text" placeholder="Ex: OWASP broken access control, PBKDF2, allowlist..." required />
+            <button type="submit" class="btn-secondary">Pesquisar Chunks</button>
+          </form>
+          <div id="rag-search-results" class="results-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Documentos Indexados no Cofre Local</h3>
+          <div id="rag-doc-list" class="doc-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AUDITOR APPSEC DEFENSIVO -->
+      <section id="tab-appsec" class="tab-view">
+        <header class="view-header">
+          <div>
+            <h2>Auditor AppSec Defensivo ("Hacker do Bem" Autorizado)</h2>
+            <p class="muted">Varredura estática P0/P1/P2 (OWASP Top 10 + CWE + segredos) com allowlist obrigatória e exportação de laudo executivo em PDF.</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <form id="audit-form" class="inline-form">
+            <input id="audit-target-input" type="text" placeholder="Diretório autorizado (ex: . ou caminho dentro da allowlist)" value="." required />
+            <button type="submit" class="btn-primary" id="audit-btn">Executar Auditoria AppSec</button>
+          </form>
+          <p class="muted small">Alvos autorizados configurados em <code>AEGIS_ALLOWED_AUDIT_ROOTS</code>: <span id="allowed-roots-display"></span></p>
+          <p id="audit-feedback" class="feedback"></p>
+        </div>
+
+        <div id="audit-result-panel" class="card" hidden>
+          <div class="audit-top">
+            <div>
+              <h3 id="audit-verdict">Resultado</h3>
+              <p id="audit-meta" class="muted small"></p>
+            </div>
+            <div class="audit-actions">
+              <span id="audit-score-badge" class="score-badge">100/100</span>
+              <a id="audit-pdf-link" class="btn-primary" href="#" target="_blank" rel="noopener">Baixar Laudo PDF</a>
+            </div>
+          </div>
+          <div class="sev-strip">
+            <span class="sev-box p0">P0 Crítico: <strong id="count-p0">0</strong></span>
+            <span class="sev-box p1">P1 Alto: <strong id="count-p1">0</strong></span>
+            <span class="sev-box p2">P2 Médio: <strong id="count-p2">0</strong></span>
+          </div>
+          <div id="audit-findings-list" class="findings-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Histórico de Auditorias Salvas</h3>
+          <div id="audit-history-list" class="doc-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ACESSO REMOTO & STATUS -->
+      <section id="tab-remote" class="tab-view">
+        <header class="view-header">
+          <div>
+            <h2>Acesso Local, Remoto Seguro (Tailscale) &amp; Modelos Ollama</h2>
+            <p class="muted">Sua IA roda privada no seu PC Windows (16 GB RAM CPU) e pode ser acessada do celular via VPN criptografada sem abrir portas.</p>
+          </div>
+        </header>
+
+        <div class="grid-two">
+          <div class="card">
+            <h3>Modelos Configurados (Perfil 16 GB RAM CPU)</h3>
+            <ul id="models-list" class="info-list"></ul>
+          </div>
+          <div class="card">
+            <h3>Scanners AppSec Detectados no PC</h3>
+            <ul id="scanners-list" class="info-list"></ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Como acessar do celular de qualquer lugar com segurança (Tailscale)</h3>
+          <ol class="steps-list">
+            <li>Instale o <strong>Tailscale</strong> (gratuito para uso pessoal) no seu PC Windows e no celular (Android/iOS) usando a mesma conta.</li>
+            <li>No arquivo <code>.env</code>, defina <code>AEGIS_REMOTE_MODE=true</code>, <code>AEGIS_HOST=0.0.0.0</code> e gere um <code>AEGIS_ACCESS_TOKEN</code> forte (mínimo 16 caracteres).</li>
+            <li>Inicie o Aegis com <code>scripts\start_windows.bat</code>.</li>
+            <li>No celular (com Tailscale ligado), abra <code>http://IP-TAILSCALE-DO-SEU-PC:8787</code> e cole seu token. Todo o tráfego passa criptografado via WireGuard.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

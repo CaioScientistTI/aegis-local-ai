@@ -1,0 +1,22 @@
+services:
+  aegis:
+    build: .
+    container_name: aegis-local-ai
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      AEGIS_HOST: "0.0.0.0"
+      AEGIS_PORT: "8787"
+      AEGIS_REMOTE_MODE: "false"
+      AEGIS_ACCESS_TOKEN: "${AEGIS_ACCESS_TOKEN:-change-me-at-least-16-chars-token}"
+      AEGIS_OLLAMA_URL: "${AEGIS_OLLAMA_URL:-http://host.docker.internal:11434}"
+      AEGIS_DATA_DIR: "/app/data"
+      AEGIS_KNOWLEDGE_DIR: "/app/knowledge"
+      AEGIS_ALLOWED_AUDIT_ROOTS: "/workspace"
+    volumes:
+      - ./data:/app/data
+      - ./knowledge:/app/knowledge
+      - .:/workspace:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

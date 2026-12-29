@@ -306,7 +306,10 @@ def create_app(settings: Settings | None = None, seed_knowledge: bool = True) ->
 
         @app.get("/", include_in_schema=False)
         def serve_index() -> FileResponse:
-            return FileResponse(str(web_dir / "index.html"))
+            return FileResponse(
+                str(web_dir / "index.html"),
+                headers={"Cache-Control": "no-store, must-revalidate"},
+            )
 
     return app
 

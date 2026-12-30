@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: aegis-local-ai
+  description: Agente defensivo local fail-closed com Ollama, RAG e auditoria
+  links:
+    - url: https://github.com/CaioScientistTI/aegis-local-ai
+      title: Produção/repo
+spec:
+  type: service
+  lifecycle: production
+  owner: caio-farias
